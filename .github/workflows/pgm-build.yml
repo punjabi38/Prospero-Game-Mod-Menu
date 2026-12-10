@@ -8,6 +8,7 @@ on:
     paths:
       - "pgm-overlay/**"
       - "patches/**"
+      - "scripts/**"
       - ".github/workflows/pgm-build.yml"
 
 permissions:
