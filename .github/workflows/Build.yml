@@ -1,0 +1,85 @@
+
+name: PGM Beta 0.01 - PS5 ELF Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build.yml"
+      - "src/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Download PGM source
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 lld-18 make wget unzip file
+
+      - name: Download PS5 Payload SDK v0.43
+        run: |
+          wget -O sdk.zip \
+            https://github.com/ps5-payload-dev/sdk/releases/download/v0.43/ps5-payload-sdk.zip
+
+          mkdir sdk
+          unzip -q sdk.zip -d sdk
+
+      - name: Locate SDK Hello World build template
+        id: sdk
+        run: |
+          SAMPLE=$(find "$GITHUB_WORKSPACE/sdk" \
+            -type d -path '*/samples/hello_world' \
+            -print -quit)
+
+          if [ -z "$SAMPLE" ]; then
+            echo "SDK Hello World sample not found"
+            exit 1
+          fi
+
+          SDK_ROOT="$(dirname "$(dirname "$SAMPLE")")"
+
+          echo "sample=$SAMPLE" >> "$GITHUB_OUTPUT"
+          echo "sdk_root=$SDK_ROOT" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare PGM source
+        run: |
+          mkdir -p build
+
+          cp -a "${{ steps.sdk.outputs.sample }}/." build/
+
+          cp src/main.c build/main.c
+
+      - name: Compile PGM
+        run: |
+          export PS5_PAYLOAD_SDK="${{ steps.sdk.outputs.sdk_root }}"
+
+          make -C build clean all
+
+          ELF="build/hello_world.elf"
+
+          if [ ! -f "$ELF" ]; then
+            echo "PGM ELF compilation failed"
+            exit 1
+          fi
+
+          mkdir -p release
+          cp "$ELF" release/PGM.ELF
+
+          file release/PGM.ELF
+
+      - name: Upload PGM ELF
+        uses: actions/upload-artifact@v4
+        with:
+          name: PGM-Beta-0.01-PS5-ELF
+          path: release/PGM.ELF
+          if-no-files-found: error
