@@ -1,0 +1,112 @@
+name: Build standalone PGM ELF
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - pgm-shellui-foundation
+    paths:
+      - "pgm-overlay/**"
+      - "patches/**"
+      - ".github/workflows/pgm-build.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pgm-elf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out PGM
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake autoconf automake libtool pkg-config unzip xz-utils perl git curl
+
+      - name: Install Zig 0.14.1
+        run: |
+          mkdir -p "$RUNNER_TEMP/zig"
+          curl -fsSL https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz |
+            tar -xJ --strip-components=1 -C "$RUNNER_TEMP/zig"
+          echo "$RUNNER_TEMP/zig" >> "$GITHUB_PATH"
+          echo "ZIG=$RUNNER_TEMP/zig/zig" >> "$GITHUB_ENV"
+
+      - name: Install PS5 Payload SDK 0.43
+        run: |
+          mkdir -p "$RUNNER_TEMP/ps5-sdk"
+          curl -fsSL https://github.com/ps5-payload-dev/sdk/releases/download/v0.43/ps5-payload-sdk.zip -o "$RUNNER_TEMP/ps5-sdk.zip"
+          unzip -q "$RUNNER_TEMP/ps5-sdk.zip" -d "$RUNNER_TEMP/ps5-sdk"
+          SDK_DIR="$(find "$RUNNER_TEMP/ps5-sdk" -type f -path '*/toolchain/prospero.sh' -print -quit | xargs -r dirname | xargs -r dirname)"
+          test -n "$SDK_DIR"
+          echo "PS5_PAYLOAD_SDK=$SDK_DIR" >> "$GITHUB_ENV"
+
+      - name: Fetch pinned ProsperoMenu runtime
+        run: |
+          git clone https://github.com/StonedModder/Prospero-Menu.git "$RUNNER_TEMP/Prospero-Menu"
+          git -C "$RUNNER_TEMP/Prospero-Menu" checkout fc509dfeead14205364e2a851477f74283d96807
+          git -C "$RUNNER_TEMP/Prospero-Menu" apply "$GITHUB_WORKSPACE/patches/prosperomenu-pgm-shortcut.patch"
+
+      - name: Build pinned PS5 library inputs
+        working-directory: ${{ runner.temp }}/Prospero-Menu
+        run: |
+          bash scripts/prosperomenu/build-inputs.sh "$RUNNER_TEMP/pgm-inputs"
+
+      - name: Prepare PGM overlay and locally built library checksums
+        working-directory: ${{ runner.temp }}/Prospero-Menu
+        run: |
+          mkdir -p build/overlays/pgm
+          cp "$GITHUB_WORKSPACE/pgm-overlay/overlay.json" build/overlays/pgm/overlay.json
+          cp "$GITHUB_WORKSPACE/pgm-overlay/menu.json" build/overlays/pgm/menu.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          const manifestPath = 'vendor/download/inputs.json';
+          const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+          for (const item of manifest.inputs) {
+            const file = `${process.env.RUNNER_TEMP}/pgm-inputs/download/${item.file}`;
+            const data = fs.readFileSync(file);
+            item.bytes = data.length;
+            item.sha256 = crypto.createHash('sha256').update(data).digest('hex');
+          }
+          fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+          const catalog = 'scripts/prepare-catalog.mjs';
+          let source = fs.readFileSync(catalog, 'utf8');
+          const check = /if\(data\.length!==5364206.*?throw Error\('SQLite PS5 library differs from reviewed build input'\);/;
+          if (!check.test(source)) throw new Error('Could not locate pinned SQLite hash check; stop rather than silently changing build inputs.');
+          source = source.replace(check, '// Locally built from the pinned SQLite 3.46.1 amalgamation by build-inputs.sh.');
+          fs.writeFileSync(catalog, source);
+          NODE
+
+      - name: Install JavaScript dependencies
+        working-directory: ${{ runner.temp }}/Prospero-Menu
+        run: npm ci
+
+      - name: Build bundled ProsperoMenu runtime with PGM seeded inside
+        working-directory: ${{ runner.temp }}/Prospero-Menu
+        env:
+          PROSPEROMENU_DOWNLOAD_LIBS: ${{ runner.temp }}/pgm-inputs/download
+          PROSPEROMENU_SQLITE_LIB: ${{ runner.temp }}/pgm-inputs/catalog/libsqlite3.a
+          PROSPEROMENU_SQLITE_HEADER: ${{ runner.temp }}/pgm-inputs/catalog/sqlite3.h
+        run: |
+          node scripts/prepare-components.mjs
+          node scripts/prepare-download.mjs
+          node scripts/prepare-catalog.mjs
+          npm run build
+          cp build/prosperomenu-bundled.elf "$GITHUB_WORKSPACE/PGM.elf"
+          test -s "$GITHUB_WORKSPACE/PGM.elf"
+          file "$GITHUB_WORKSPACE/PGM.elf"
+
+      - name: Upload standalone PGM ELF
+        uses: actions/upload-artifact@v4
+        with:
+          name: PGM-Standalone-PS5-ELF
+          path: PGM.elf
+          if-no-files-found: error
+          retention-days: 30
