@@ -1,0 +1,11 @@
+{
+  "id": "pgm",
+  "name": "Prospero Game Mod Menu",
+  "kind": "menu",
+  "api": 1,
+  "version": "0.1.0",
+  "author": "PGM",
+  "description": "Game cheats, XML patches, downloads and repositories.",
+  "order": 10,
+  "menu": "menu.json"
+}
