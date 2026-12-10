@@ -44,4 +44,33 @@ replaceOnce(
   'preserve PGM stderr log'
 );
 
+
+replaceOnce(
+  'platform/deck/deck-module.c',
+  'static int prepare_patch(void* original,void* replacement,void* slot,PmDeckPatch* patch){\n unsigned char bytes[64];if(kernel_proc_copyout(getpid(),(uintptr_t)original,bytes,sizeof bytes))return 0;\n int stolen=pm_deck_trampoline(bytes,(uintptr_t)original,slot,512);if(stolen<14||stolen>PM_DECK_PATCH_MAX)return 0;',
+  'static int pgm_patch_error;\nstatic int prepare_patch(void* original,void* replacement,void* slot,PmDeckPatch* patch){\n unsigned char bytes[64];if(kernel_proc_copyout(getpid(),(uintptr_t)original,bytes,sizeof bytes)){pgm_patch_error=1;return 0;}\n int stolen=pm_deck_trampoline(bytes,(uintptr_t)original,slot,512);if(stolen<14||stolen>PM_DECK_PATCH_MAX){pgm_patch_error=2;return 0;}',
+  'identify trampoline preparation failures'
+);
+
+replaceOnce(
+  'platform/deck/deck-module.c',
+  ' if(!prepare_patch(update,render,arena,&patches[0])||!prepare_patch(get,input,(unsigned char*)arena+512,&patches[1])){\n  pm_deck_munmap(arena,0x4000);boot->error=3;boot->state=3;return -1;\n }',
+  ' if(!prepare_patch(update,render,arena,&patches[0])){\n  pm_deck_munmap(arena,0x4000);boot->error=30u+(uint32_t)pgm_patch_error;boot->state=3;return -1;\n }\n if(!prepare_patch(get,input,(unsigned char*)arena+512,&patches[1])){\n  pm_deck_munmap(arena,0x4000);boot->error=32u+(uint32_t)pgm_patch_error;boot->state=3;return -1;\n }',
+  'separate update and input trampoline failures'
+);
+
+replaceOnce(
+  'platform/deck/deck-module.c',
+  ' if(kernel_mprotect(getpid(),(uintptr_t)arena,0x4000,PROT_READ|PROT_EXEC)){pm_deck_munmap(arena,0x4000);boot->error=3;boot->state=3;return -1;}',
+  ' if(kernel_mprotect(getpid(),(uintptr_t)arena,0x4000,PROT_READ|PROT_EXEC)){pm_deck_munmap(arena,0x4000);boot->error=35;boot->state=3;return -1;}',
+  'identify trampoline memory protection failure'
+);
+
+replaceOnce(
+  'platform/deck/deck-bootstrap.h',
+  '  case 135:return "owned overlay front activation passthrough";\n  default:return "native bootstrap";',
+  '  case 135:return "owned overlay front activation passthrough";\n  case 31:return "Update hook target memory read";\n  case 32:return "Update hook instruction relocation";\n  case 33:return "Input hook target memory read";\n  case 34:return "Input hook instruction relocation";\n  case 35:return "Trampoline memory protection";\n  default:return "native bootstrap";',
+  'report precise PGM bootstrap failure'
+);
+
 console.log(checkOnly ? 'PGM source transformations match the pinned upstream files.' : 'PGM source transformations applied.');
