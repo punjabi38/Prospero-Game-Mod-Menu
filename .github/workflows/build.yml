@@ -76,6 +76,14 @@ jobs:
             \( -name "*.a" -o -name "*.so" \) \
             -print
 
+            
+          echo "===== NOTIFICATION LIBRARY SYMBOLS ====="
+          llvm-nm -D sdk/ps5-payload-sdk/target/lib/libSceNotification.so 2>/dev/null | grep -i notification || true
+
+          echo "===== NOTIFICATION LIBRARY DETAILS ====="
+          file sdk/ps5-payload-sdk/target/lib/libSceNotification.so
+
+
           echo "===== NOTIFICATION SYMBOL SEARCH ====="
           find sdk/ps5-payload-sdk/target \
             -type f -name "*.a" \
