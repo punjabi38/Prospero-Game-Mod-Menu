@@ -15,3 +15,35 @@ diff --git a/platform/deck/deck-core.c b/platform/deck/deck-core.c
     if(d->valid&&(d->open||!pm_deck_stalled(d,receivedNow))){d->open=!d->open;d->owner=device;d->drain[device]=1;d->repeatDirection=0;}
    }
   }
+diff --git a/platform/runtime/host.c b/platform/runtime/host.c
+--- a/platform/runtime/host.c
++++ b/platform/runtime/host.c
+@@ -39,6 +39,24 @@
+ static int owned[MAX_FDS];
+ static JSContext *context;
+ static int stopping;
++// PGM diagnostic log: initialize before main so a failed runtime startup still
++// leaves a record as soon as the payload process is entered.
++static int pgm_log_fd=-1;
++__attribute__((constructor)) static void pgm_log_init(void){
++ if(mkdir("/data/pgm",0777)&&errno!=EEXIST)return;
++ pgm_log_fd=open("/data/pgm/log.txt",O_WRONLY|O_CREAT|O_APPEND|O_NOFOLLOW,0600);
++ if(pgm_log_fd<0)return;
++ if(dup2(pgm_log_fd,STDERR_FILENO)<0)return;
++ setvbuf(stderr,NULL,_IOLBF,0);
++ dprintf(pgm_log_fd,"\n=== PGM payload entered: epoch=%lld pid=%d ===\n",(long long)time(NULL),(int)getpid());
++}
+ #ifdef __PS5__
+ static int fault_fd=-1;
+ int main(int,char**);
+ static void runtime_fault(int signal_number,siginfo_t* info,void* context){
+@@ -55,6 +73,8 @@
+   u?u->uc_mcontext.mc_rdx:0,u?u->uc_mcontext.mc_rcx:0};
+  if(fault_fd>=0)write(fault_fd,r,sizeof r);
++ static const char fatal_note[]="PGM FATAL: native runtime signal; see runtime-fault.bin for registers\n";
++ if(pgm_log_fd>=0)write(pgm_log_fd,fatal_note,sizeof fatal_note-1);
+  _exit(128+signal_number);
+ }
+@@ -228,2 +248,2 @@
+- FILE *runtimeLog=freopen(ROOT "/runtime.log","w",stderr);if(runtimeLog)setvbuf(runtimeLog,NULL,_IOLBF,0);
++ setvbuf(stderr,NULL,_IOLBF,0);fprintf(stderr,"PGM startup: native runtime initialized; firmware=0x%08x\n",kernel_get_fw_version());
