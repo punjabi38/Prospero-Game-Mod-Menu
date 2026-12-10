@@ -51,7 +51,7 @@ jobs:
         run: |
           git clone https://github.com/StonedModder/Prospero-Menu.git "$RUNNER_TEMP/Prospero-Menu"
           git -C "$RUNNER_TEMP/Prospero-Menu" checkout fc509dfeead14205364e2a851477f74283d96807
-          git -C "$RUNNER_TEMP/Prospero-Menu" apply "$GITHUB_WORKSPACE/patches/prosperomenu-pgm-shortcut.patch"
+          git -C "$RUNNER_TEMP/Prospero-Menu" apply --recount "$GITHUB_WORKSPACE/patches/prosperomenu-pgm-shortcut.patch"
 
       - name: Build pinned PS5 library inputs
         working-directory: ${{ runner.temp }}/Prospero-Menu

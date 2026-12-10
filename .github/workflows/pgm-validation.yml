@@ -54,5 +54,5 @@ jobs:
         run: |
           git clone --filter=blob:none https://github.com/StonedModder/Prospero-Menu.git upstream
           git -C upstream checkout fc509dfeead14205364e2a851477f74283d96807
-          git -C upstream apply --check "$GITHUB_WORKSPACE/patches/prosperomenu-pgm-shortcut.patch"
+          git -C upstream apply --recount --check "$GITHUB_WORKSPACE/patches/prosperomenu-pgm-shortcut.patch"
           echo "Controller shortcut patch applies cleanly to the pinned upstream revision."
