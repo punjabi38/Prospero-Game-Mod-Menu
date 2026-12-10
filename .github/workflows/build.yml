@@ -101,7 +101,7 @@ jobs:
         run: |
           mkdir -p build
           cp -a "${{ steps.sdk.outputs.sample }}/." build/
-          cp src/main.c build/main.c
+          cp src/Main.c build/main.c
 
       - name: Compile PGM
         run: |
