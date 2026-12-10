@@ -1,0 +1,65 @@
+
+name: PGM Beta 0.01 - PS5 ELF Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Download PS5 Payload SDK v0.43
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 lld-18 make wget unzip
+          wget -O sdk.zip \
+            https://github.com/ps5-payload-dev/sdk/releases/download/v0.43/ps5-payload-sdk.zip
+          mkdir sdk
+          unzip -q sdk.zip -d sdk
+
+      - name: Locate SDK
+        id: sdk
+        run: |
+          SAMPLE=$(find "$GITHUB_WORKSPACE/sdk" \
+            -type d -path '*/samples/hello_world' \
+            -print -quit)
+
+          if [ -z "$SAMPLE" ]; then
+            echo "Hello World sample not found"
+            exit 1
+          fi
+
+          echo "sample=$SAMPLE" >> "$GITHUB_OUTPUT"
+
+      - name: Build test ELF
+        run: |
+          make -C "${{ steps.sdk.outputs.sample }}" clean all
+
+      - name: Package test ELF
+        run: |
+          ELF=$(find "${{ steps.sdk.outputs.sample }}" \
+            -type f -iname '*.elf' -print -quit)
+
+          if [ -z "$ELF" ]; then
+            echo "ELF output not found"
+            exit 1
+          fi
+
+          mkdir -p release
+          cp "$ELF" release/PGM.ELF
+
+          file release/PGM.ELF
+
+      - name: Upload PGM ELF
+        uses: actions/upload-artifact@v4
+        with:
+          name: PGM-Beta-0.01-PS5-ELF
+          path: release/PGM.ELF
