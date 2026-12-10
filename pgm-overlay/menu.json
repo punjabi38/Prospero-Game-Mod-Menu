@@ -3,7 +3,7 @@
   "pages": {
     "main": {
       "title": "PROSPERO GAME MOD MENU",
-      "subtitle": "PGM  •  Development build",
+      "subtitle": "PGM  •  Standalone build",
       "items": [
         { "label": "Game Cheats", "detail": "Browse available game cheats.", "action": { "type": "page", "page": "cheats" } },
         { "label": "XML Patches", "detail": "Browse and manage game patch files.", "action": { "type": "page", "page": "patches" } },
@@ -14,14 +14,14 @@
         { "label": "About", "detail": "Version and project information.", "action": { "type": "page", "page": "about" } }
       ]
     },
-    "cheats": { "title": "GAME CHEATS", "subtitle": "Catalog integration is not connected yet", "items": [
-      { "label": "No game selected", "detail": "Select a running game to look up compatible cheats." }
+    "cheats": { "title": "GAME CHEATS", "subtitle": "Cheat catalog integration is next", "items": [
+      { "label": "No game selected", "detail": "The game identification and cheat catalog adapters are not connected yet." }
     ]},
     "patches": { "title": "XML PATCHES", "subtitle": "Download and activation are separate", "items": [
-      { "label": "Patch catalog pending", "detail": "No patch is marked active until an activation backend confirms it." }
+      { "label": "Patch catalog pending", "detail": "No patch is marked active until a supported activation backend confirms it." }
     ]},
     "downloads": { "title": "DOWNLOADS", "subtitle": "Local download manager", "items": [
-      { "label": "No downloads yet", "detail": "Repository downloads will appear here." }
+      { "label": "No downloads yet", "detail": "Repository download support is the next development milestone." }
     ]},
     "repositories": { "title": "REPOSITORIES", "subtitle": "Community sources", "items": [
       { "label": "GoldHEN", "detail": "Repository adapter pending." },
@@ -33,13 +33,13 @@
       { "label": "Search by title ID", "detail": "Catalog search will be connected in a later milestone." }
     ]},
     "settings": { "title": "SETTINGS", "subtitle": "Controller and appearance", "items": [
-      { "label": "Toggle shortcut", "detail": "Planned: tap R3 + D-pad Right." },
-      { "label": "Appearance", "detail": "PGM blue and charcoal theme integration pending." }
+      { "label": "Toggle shortcut", "detail": "Tap R3 + D-pad Right to show or hide the ShellUI menu." },
+      { "label": "Appearance", "detail": "PGM uses the active ProsperoMenu theme; dedicated blue theme tuning is pending." }
     ]},
     "about": { "title": "ABOUT PGM", "subtitle": "Prospero Game Mod Menu", "items": [
-      { "label": "Build status", "detail": "Menu schema scaffold only; native ShellUI runtime and input hook are not yet integrated." },
+      { "label": "Build status", "detail": "Bundled ShellUI runtime and PGM menu scaffold; cheat and patch engines are still in development." },
       { "label": "Target", "detail": "PS5 Pro · firmware 13.60" },
-      { "label": "Payload", "detail": "Planned single bundled ELF." }
+      { "label": "Payload", "detail": "One bundled ELF; PGM menu files are embedded and seeded on first start." }
     ]}
   }
 }
