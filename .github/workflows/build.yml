@@ -50,6 +50,23 @@ jobs:
           echo "sample=$SAMPLE" >> "$GITHUB_OUTPUT"
           echo "sdk_root=$SDK_ROOT" >> "$GITHUB_OUTPUT"
 
+
+      - name: Inspect PS5 SDK configuration
+        run: |
+          echo "===== SDK ROOT ====="
+          find sdk -maxdepth 4 -type f \
+            \( -name "prospero.mk" -o -name "*.ld" \) \
+            -print
+
+          echo "===== TOOLCHAIN DIRECTORY ====="
+          find sdk -maxdepth 3 -type d \
+            -iname "*toolchain*" -print
+
+          echo "===== PROSPERO CONFIGURATION ====="
+          find sdk -type f -name "prospero.mk" \
+            -exec sed -n '1,240p' {} \;
+
+
       - name: Prepare PGM source
         run: |
           mkdir -p build
