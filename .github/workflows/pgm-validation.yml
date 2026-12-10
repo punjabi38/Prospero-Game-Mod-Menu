@@ -1,0 +1,58 @@
+name: PGM overlay validation
+
+on:
+  push:
+    branches:
+      - pgm-shellui-foundation
+    paths:
+      - "pgm-overlay/**"
+      - "patches/**"
+      - ".github/workflows/pgm-validation.yml"
+  pull_request:
+    paths:
+      - "pgm-overlay/**"
+      - "patches/**"
+      - ".github/workflows/pgm-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out PGM
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Validate PGM overlay manifest and menu
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const manifest = JSON.parse(fs.readFileSync('pgm-overlay/overlay.json', 'utf8'));
+          const menu = JSON.parse(fs.readFileSync('pgm-overlay/menu.json', 'utf8'));
+          if (manifest.id !== 'pgm') throw new Error('Overlay id must be pgm');
+          if (manifest.kind !== 'menu' || manifest.menu !== 'menu.json') throw new Error('PGM must be a declarative menu overlay');
+          if (!menu.pages || !menu.pages[menu.start || 'main']) throw new Error('Missing start page');
+          for (const [name, page] of Object.entries(menu.pages)) {
+            if (!Array.isArray(page.items)) throw new Error('Page ' + name + ' has no items array');
+            for (const item of page.items) {
+              if (item.action?.type === 'page' && !menu.pages[item.action.page]) {
+                throw new Error('Unknown destination page: ' + item.action.page);
+              }
+            }
+          }
+          console.log('PGM manifest and menu JSON are valid.');
+          NODE
+
+      - name: Check controller patch against pinned upstream
+        run: |
+          git clone --filter=blob:none https://github.com/StonedModder/Prospero-Menu.git upstream
+          git -C upstream checkout fc509dfeead14205364e2a851477f74283d96807
+          git -C upstream apply --check "$GITHUB_WORKSPACE/patches/prosperomenu-pgm-shortcut.patch"
+          echo "Controller shortcut patch applies cleanly to the pinned upstream revision."
