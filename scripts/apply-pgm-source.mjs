@@ -1,0 +1,47 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = process.argv[2];
+const checkOnly = process.argv.includes('--check');
+if (!root) throw new Error('Usage: node apply-pgm-source.mjs <Prospero-Menu checkout> [--check]');
+
+function replaceOnce(file, before, after, label) {
+  const full = path.join(root, file);
+  let source = fs.readFileSync(full, 'utf8');
+  const count = source.split(before).length - 1;
+  if (count !== 1) throw new Error(label + ': expected exactly one upstream match, found ' + count);
+  if (!checkOnly) {
+    source = source.replace(before, after);
+    fs.writeFileSync(full, source);
+  }
+}
+
+replaceOnce(
+  'platform/deck/deck-core.c',
+  ' const uint32_t chord=PM_L3|PM_R3;\n if((buttons&chord)!=chord){d->chordActive[device]=0;d->chordLatched[device]=0;}\n else if(!d->chordLatched[device]&&(!d->open||d->owner==device)){\n  if(!d->chordActive[device]){d->chordActive[device]=1;d->chordAt[device]=now;}\n  if(now>=d->chordAt[device]&&now-d->chordAt[device]>=350){',
+  ' // PGM shortcut: tap R3 + D-pad Right; latch until both are released.\n const uint32_t chord=PM_R3|PM_RIGHT;\n if((buttons&chord)!=chord){d->chordActive[device]=0;d->chordLatched[device]=0;}\n else if(!d->chordLatched[device]&&(!d->open||d->owner==device)){\n  if(!d->chordActive[device]){d->chordActive[device]=1;d->chordAt[device]=now;}\n  if(pressed&(PM_R3|PM_RIGHT)){',
+  'controller shortcut'
+);
+
+replaceOnce(
+  'platform/runtime/host.c',
+  'static int stopping;\n',
+  'static int stopping;\n// PGM startup diagnostics. The constructor runs as soon as the ELF image loads.\nstatic int pgm_log_fd=-1;\n__attribute__((constructor)) static void pgm_log_init(void){\n if(mkdir("/data/pgm",0777)&&errno!=EEXIST)return;\n pgm_log_fd=open("/data/pgm/log.txt",O_WRONLY|O_CREAT|O_APPEND|O_NOFOLLOW,0600);\n if(pgm_log_fd<0)return;\n if(dup2(pgm_log_fd,STDERR_FILENO)<0)return;\n setvbuf(stderr,NULL,_IOLBF,0);\n char line[160];int n=snprintf(line,sizeof line,"\\n=== PGM payload entered: epoch=%lld pid=%d ===\\n",(long long)time(NULL),(int)getpid());\n if(n>0)write(pgm_log_fd,line,(size_t)n);\n}\n',
+  'early startup logger'
+);
+
+replaceOnce(
+  'platform/runtime/host.c',
+  ' if(fault_fd>=0)write(fault_fd,r,sizeof r);\n',
+  ' if(fault_fd>=0)write(fault_fd,r,sizeof r);\n static const char fatal_note[]="PGM FATAL: native runtime signal; see runtime-fault.bin for registers\\n";\n if(pgm_log_fd>=0)write(pgm_log_fd,fatal_note,sizeof fatal_note-1);\n',
+  'fatal signal logger'
+);
+
+replaceOnce(
+  'platform/runtime/host.c',
+  ' FILE *runtimeLog=freopen(ROOT "/runtime.log","w",stderr);if(runtimeLog)setvbuf(runtimeLog,NULL,_IOLBF,0);',
+  ' fprintf(stderr,"PGM runtime logging redirected to /data/pgm/log.txt\\n");',
+  'preserve PGM stderr log'
+);
+
+console.log(checkOnly ? 'PGM source transformations match the pinned upstream files.' : 'PGM source transformations applied.');
