@@ -1,5 +1,3 @@
-
-
 name: PGM Beta 0.02 - PS5 ELF Build
 
 on:
@@ -25,77 +23,68 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang-18 lld-18 make wget unzip file
+          sudo apt-get install -y clang-18 lld-18 make wget unzip file binutils
 
       - name: Download PS5 Payload SDK v0.43
         run: |
-          wget -O sdk.zip \
-            https://github.com/ps5-payload-dev/sdk/releases/download/v0.43/ps5-payload-sdk.zip
+          wget -O sdk.zip https://github.com/ps5-payload-dev/sdk/releases/download/v0.43/ps5-payload-sdk.zip
           mkdir sdk
           unzip -q sdk.zip -d sdk
+
+      - name: Inspect reference package documentation
+        run: |
+          wget -O reference.zip https://raw.githubusercontent.com/punjabi38/Pgm-refrence/main/LeonidaMenu_v0.6.zip
+          mkdir reference
+          unzip -q reference.zip -d reference
+          echo "===== PACKAGE README ====="
+          sed -n '1,220p' reference/LeonidaMenu_v0.6/README.txt
+          echo "===== WEB SERVER README ====="
+          sed -n '1,220p' reference/LeonidaMenu_v0.6/LeonidaWebServer/README.txt
+          echo "===== CONFIGURATION GUIDE ====="
+          sed -n '1,260p' reference/LeonidaMenu_v0.6/CONFIG.md
+          echo "===== LOADER ELF TYPE ====="
+          file reference/LeonidaMenu_v0.6/LeonidaLoader_v0.6.elf
+          echo "===== RELEVANT LOADER STRINGS ====="
+          strings reference/LeonidaMenu_v0.6/LeonidaLoader_v0.6.elf | grep -Ei 'overlay|web|http|socket|controller|input|render|menu|port|payload|firmware|game' | head -n 180 || true
 
       - name: Locate SDK sample
         id: sdk
         run: |
-          SAMPLE=$(find "$GITHUB_WORKSPACE/sdk" \
-            -type d -path '*/samples/hello_world' \
-            -print -quit)
-
+          SAMPLE=$(find "$GITHUB_WORKSPACE/sdk" -type d -path '*/samples/hello_world' -print -quit)
           if [ -z "$SAMPLE" ]; then
             echo "SDK sample not found"
             exit 1
           fi
-
           SDK_ROOT="$(dirname "$(dirname "$SAMPLE")")"
           echo "sample=$SAMPLE" >> "$GITHUB_OUTPUT"
           echo "sdk_root=$SDK_ROOT" >> "$GITHUB_OUTPUT"
 
-
       - name: Inspect PS5 SDK configuration
         run: |
           echo "===== SDK ROOT ====="
-          find sdk -maxdepth 4 -type f \
-            \( -name "prospero.mk" -o -name "*.ld" \) \
-            -print
-
+          find sdk -maxdepth 4 -type f \( -name "prospero.mk" -o -name "*.ld" \) -print
           echo "===== TOOLCHAIN DIRECTORY ====="
-          find sdk -maxdepth 3 -type d \
-            -iname "*toolchain*" -print
-
+          find sdk -maxdepth 3 -type d -iname "*toolchain*" -print
           echo "===== PROSPERO CONFIGURATION ====="
-          find sdk -type f -name "prospero.mk" \
-            -exec sed -n '1,240p' {} \;
-
-
+          find sdk -type f -name "prospero.mk" -exec sed -n '1,240p' {} \;
 
       - name: Inspect PS5 SDK libraries
         run: |
           echo "===== SDK LIBRARIES ====="
-          find sdk/ps5-payload-sdk/target \
-            -type f \
-            \( -name "*.a" -o -name "*.so" \) \
-            -print
-
-            
+          find sdk/ps5-payload-sdk/target -type f \( -name "*.a" -o -name "*.so" \) -print
           echo "===== NOTIFICATION LIBRARY SYMBOLS ====="
           llvm-nm -D sdk/ps5-payload-sdk/target/lib/libSceNotification.so 2>/dev/null | grep -i notification || true
-
           echo "===== NOTIFICATION LIBRARY DETAILS ====="
           file sdk/ps5-payload-sdk/target/lib/libSceNotification.so
-
-
           echo "===== NOTIFICATION SYMBOL SEARCH ====="
-          find sdk/ps5-payload-sdk/target \
-            -type f -name "*.a" \
-            -exec sh -c '
-              for f do
-                if llvm-nm -A "$f" 2>/dev/null | grep -q "sceKernelSendNotificationRequest"; then
-                  echo "FOUND IN: $f"
-                  llvm-nm -A "$f" | grep "sceKernelSendNotificationRequest"
-                fi
-              done
-            ' sh {} +
-
+          find sdk/ps5-payload-sdk/target -type f -name "*.a" -exec sh -c '
+            for f do
+              if llvm-nm -A "$f" 2>/dev/null | grep -q "sceKernelSendNotificationRequest"; then
+                echo "FOUND IN: $f"
+                llvm-nm -A "$f" | grep "sceKernelSendNotificationRequest"
+              fi
+            done
+          ' sh {} +
 
       - name: Prepare PGM source
         run: |
@@ -107,12 +96,9 @@ jobs:
         run: |
           export PS5_PAYLOAD_SDK="${{ steps.sdk.outputs.sdk_root }}"
           make -C build clean all
-
           ELF="build/hello_world.elf"
-
           test -f "$ELF"
           file "$ELF"
-
           mkdir -p release
           cp "$ELF" release/PGM.ELF
 
