@@ -1,0 +1,17 @@
+diff --git a/platform/deck/deck-core.c b/platform/deck/deck-core.c
+--- a/platform/deck/deck-core.c
++++ b/platform/deck/deck-core.c
+@@
+- const uint32_t chord=PM_L3|PM_R3;
++ // PGM shortcut: tap R3 + D-pad Right. Trigger on the sample that completes
++ // the chord, then latch until both controls are released to prevent repeats.
++ const uint32_t chord=PM_R3|PM_RIGHT;
+  if((buttons&chord)!=chord){d->chordActive[device]=0;d->chordLatched[device]=0;}
+  else if(!d->chordLatched[device]&&(!d->open||d->owner==device)){
+   if(!d->chordActive[device]){d->chordActive[device]=1;d->chordAt[device]=now;}
+-  if(now>=d->chordAt[device]&&now-d->chordAt[device]>=350){
++  if(pressed&(PM_R3|PM_RIGHT)){
+    d->chordLatched[device]=1;
+    if(d->valid&&(d->open||!pm_deck_stalled(d,receivedNow))){d->open=!d->open;d->owner=device;d->drain[device]=1;d->repeatDirection=0;}
+   }
+  }
