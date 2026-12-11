@@ -88,4 +88,63 @@ replaceOnce(
   'game input relay diagnostics'
 );
 
+
+replaceOnce(
+  'src/errors.mjs',
+  `export function publicError(error) {
+  return error instanceof PmError ? error.toJSON() : {
+    code: 'OPERATION_FAILED', message: 'The operation failed. Its outcome needs checking.',
+    action: 'Open the operation details before retrying.'
+  };
+}`,
+  `export function publicError(error) {
+  if (error instanceof PmError) return error.toJSON();
+  // Preserve bounded native adapter diagnostics. Native game metadata errors
+  // carry a specific code and a short, deliberately user-safe reason.
+  const code = typeof error?.code === 'string' && /^[A-Z0-9_]{1,64}$/.test(error.code) ? error.code : null;
+  const message = typeof error?.message === 'string' && error.message.length <= 192 &&
+    !/[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]/.test(error.message) ? error.message : null;
+  return code && message ? { code, message, action: 'Review the native diagnostic before retrying.' } : {
+    code: 'OPERATION_FAILED', message: 'The operation failed. Its outcome needs checking.',
+    action: 'Open the operation details before retrying.'
+  };
+}`,
+  'retain bounded native diagnostic errors'
+);
+
+replaceOnce(
+  'platform/native/game-source.c',
+  ' const char* reason="Running application metadata could not be read";char sandbox_reason[192],stat_reason[192];*output=NULL;*length=0;',
+  ' const char* reason="Running application metadata could not be read";const char* stage="sandbox-open";char sandbox_reason[192],stat_reason[192];*output=NULL;*length=0;',
+  'label metadata inspection stages'
+);
+
+replaceOnce(
+  'platform/native/game-source.c',
+  ' app=openat(root,"app0",O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(app<0)goto done;\n sys=openat(app,"sce_sys",O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(sys<0)goto done;\n int ps5=!memcmp(title,"PPS",3)||!memcmp(title,"MOUU",4);const char* name=ps5?"param.json":"param.sfo";\n file=openat(sys,name,O_RDONLY|O_NOFOLLOW|O_NONBLOCK);',
+  ' stage="open-app0";app=openat(root,"app0",O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(app<0)goto done;\n stage="open-sce_sys";sys=openat(app,"sce_sys",O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(sys<0)goto done;\n int ps5=!memcmp(title,"PPS",3)||!memcmp(title,"MOUU",4);const char* name=ps5?"param.json":"param.sfo";\n stage="open-param";file=openat(sys,name,O_RDONLY|O_NOFOLLOW|O_NONBLOCK);',
+  'identify metadata path failures'
+);
+
+replaceOnce(
+  'platform/native/game-source.c',
+  ' struct stat before,after,named;\n if(fstat(file,&before)){',
+  ' struct stat before,after,named;\n stage="stat-param";if(fstat(file,&before)){',
+  'identify metadata stat failures'
+);
+
+replaceOnce(
+  'platform/native/game-source.c',
+  ' size_t size=(size_t)before.st_size;bytes=malloc(size);',
+  ' stage="read-param";size_t size=(size_t)before.st_size;bytes=malloc(size);',
+  'identify metadata read failures'
+);
+
+replaceOnce(
+  'platform/native/game-source.c',
+  'done:\n free(bytes);if(file>=0)close(file);',
+  'done:\n if(result)fprintf(stderr,"PGM game metadata failure: pid=%d title=%s stage=%s errno=%d reason=%s sandbox=%s\\n",pid,title?title:"-",stage,errno,reason,sandbox_reason);\n free(bytes);if(file>=0)close(file);',
+  'write detailed native metadata failure'
+);
+
 console.log(checkOnly ? 'PGM source transformations match the pinned upstream files.' : 'PGM source transformations applied.');
