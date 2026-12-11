@@ -73,4 +73,19 @@ replaceOnce(
   'report precise PGM bootstrap failure'
 );
 
+
+replaceOnce(
+  'src/game-lifecycle.mjs',
+  "  state(phase, message, details = {}) {\n    const value = { phase, message, ...details, at: this.now() };\n    this.runtime.gameStatus = value; this.runtime.sequence++;\n    this.runtime.diagnostics?.game(phase, this.runtime.game, details.error);return value;\n  }",
+  "  state(phase, message, details = {}) {\n    const value = { phase, message, ...details, at: this.now() };\n    this.runtime.gameStatus = value; this.runtime.sequence++;\n    const titleId = details.titleId || this.runtime.game?.titleId || this.candidate?.titleId || '-';\n    const signature = [phase, titleId, message, details.error?.code || ''].join('|');\n    if (signature !== this.pgmLastState) { this.pgmLastState = signature; console.log('PGM game lifecycle: ' + JSON.stringify({ phase, titleId, pid: this.runtime.game?.pid || this.candidate?.pid || 0, message, error: details.error?.code || null })); }\n    this.runtime.diagnostics?.game(phase, this.runtime.game, details.error);return value;\n  }",
+  'game lifecycle diagnostics'
+);
+
+replaceOnce(
+  'src/game-input-relay.mjs',
+  "      if (this.runtime.capabilities.get('game-overlay').available !== ready)\n        this.runtime.capability('game-overlay', ready, ready ? 'Game input and native renderer are responding.' : 'Waiting for current game input and native renderer.');",
+  "      if (this.runtime.capabilities.get('game-overlay').available !== ready)\n        this.runtime.capability('game-overlay', ready, ready ? 'Game input and native renderer are responding.' : 'Waiting for current game input and native renderer.');\n      if (!this.pgmLastLog || Date.now() - this.pgmLastLog >= 2000) {\n        this.pgmLastLog = Date.now();\n        const game = this.runtime.game;\n        console.log('PGM game input: ' + JSON.stringify({ titleId: game?.titleId || null, pid: game?.pid || null, gamePhase: this.runtime.gameStatus?.phase || null, inputPhase: this.runtime.gameInput?.observation?.phase || null, relay: this.debug() }));\n      }",
+  'game input relay diagnostics'
+);
+
 console.log(checkOnly ? 'PGM source transformations match the pinned upstream files.' : 'PGM source transformations applied.');
