@@ -1,0 +1,136 @@
+
+=== PGM payload entered: epoch=1796983189 pid=92 ===
+PGM runtime logging redirected to /data/pgm/log.txt
+ProsperoMenu diagnostic identity: source=e0a52c8b12df73c7f0cf00935a7e2144c141d5ee936473a8d319c59ae7b8d709 firmware=0x13600007
+ProsperoMenu: overlay host on 127.0.0.1:8791, 5 overlays
+ProsperoMenu startup: before bootanim
+ProsperoMenu bootanim: build=guard4-spawn-retry
+ProsperoMenu startup: bootanim off
+ProsperoMenu startup: before deck
+ProsperoMenu startup: after deck install
+Local notification result: 0x00000000
+ProsperoMenu startup: before configured services
+ProsperoMenu startup: configured services scheduled
+ProsperoMenu startup: before gameLifecycle
+ProsperoMenu startup: after gameLifecycle
+ProsperoMenu startup: before loadouts
+ProsperoMenu startup: after loadouts
+ProsperoMenu startup: before telemetry
+ProsperoMenu startup: after telemetry
+ProsperoMenu startup: before ps4Fps
+ProsperoMenu startup: after ps4Fps
+ProsperoMenu startup: before gameInput
+ProsperoMenu startup: after gameInput
+ProsperoMenu startup: before gameInputRelay
+ProsperoMenu startup: after gameInputRelay
+ProsperoMenu deck: node start requested
+ProsperoMenu deck: current state {"absent":true,"ready":false,"reason":null,"stage":null}
+ProsperoMenu deck: job enqueued 24c9ca96d018
+ProsperoMenu deck bootstrap: state=0 phase=203 error=0 render=0 input=0
+ProsperoMenu kernel init: reads=11 readPhase=1 address=0xffffa93ed3a4a6d0 length=8 result=0
+ProsperoMenu kernel init: reads=16256 readPhase=1 address=0xffffffff8783a7a8 length=8 result=0
+ProsperoMenu kernel init: reads=33319 readPhase=1 address=0xffffffff87819478 length=8 result=0
+ProsperoMenu deck bootstrap: state=0 phase=101 error=0 render=0 input=0
+ProsperoMenu kernel init: reads=36828 readPhase=2 address=0xffffff800b8f8128 length=32038 result=0
+ProsperoMenu deck bootstrap: state=0 phase=21 error=0 render=0 input=0
+ProsperoMenu deck bootstrap: state=1 phase=23 error=0 render=0 input=0
+ProsperoMenu deck bootstrap: state=4 phase=24 error=0 render=4 input=2
+ProsperoMenu kernel init: reads=36828 readPhase=8 address=0xffffff800b8f8128 length=32038 result=0
+ProsperoMenu dashboard integration: hooks=10 available=1 preparationError=0
+ProsperoMenu launch stop: caller=100670 thread=100670 signal=5 rip=0x246f8001d restored=1
+ProsperoMenu deck injection: check=bootstrap record identity ok=1 observed=1 state=4 phase=24 error=0 render=4 input=2
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=74351 renderedAt=74349 age=2 ready=1 state=4 renderPhase=4
+ProsperoMenu dashboard callbacks: titles=0 decorated=0 options=0 added=0 urls=0
+ProsperoMenu deck input: calls=23 device=0 seen=0x0 skipped=0 route=0 ready=1 open=0 scene=8 focus=0 requestedRoute=2
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=74361 renderedAt=74349 age=12 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=74466 renderedAt=74462 age=4 ready=1 state=4 renderPhase=1
+ProsperoMenu deck input: calls=26 device=0 seen=0x400 skipped=0 route=0 ready=1 open=0 scene=8 focus=0 requestedRoute=2
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=74469 renderedAt=74462 age=7 ready=1 state=4 renderPhase=1
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=74472 renderedAt=74462 age=10 ready=1 state=4 renderPhase=1
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=74474 renderedAt=74462 age=12 ready=1 state=4 renderPhase=1
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=74476 renderedAt=74462 age=14 ready=1 state=4 renderPhase=1
+Local notification result: 0x00000000
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=76549 renderedAt=76536 age=13 ready=1 state=4 renderPhase=4
+ProsperoMenu deck input: calls=147 device=0 seen=0x400 skipped=0 route=0 ready=1 open=0 scene=8 focus=0 requestedRoute=0
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=78558 renderedAt=78554 age=4 ready=1 state=4 renderPhase=4
+ProsperoMenu deck input: calls=266 device=0 seen=0x404 skipped=0 route=0 ready=1 open=0 scene=8 focus=0 requestedRoute=0
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=80567 renderedAt=80555 age=12 ready=1 state=4 renderPhase=4
+ProsperoMenu dashboard callbacks: titles=0 decorated=0 options=0 added=0 urls=1
+ProsperoMenu deck input: calls=382 device=0 seen=0x10484 skipped=0 route=2 ready=1 open=0 scene=8 focus=1 requestedRoute=0
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=82576 renderedAt=82573 age=3 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=84582 renderedAt=84563 age=19 ready=1 state=4 renderPhase=4
+ProsperoMenu deck input: calls=617 device=0 seen=0x10484 skipped=0 route=2 ready=1 open=0 scene=8 focus=1 requestedRoute=2
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=86589 renderedAt=86550 age=39 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=88590 renderedAt=88582 age=8 ready=1 state=4 renderPhase=1
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=90605 renderedAt=90601 age=4 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=92612 renderedAt=92612 age=0 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=94617 renderedAt=94614 age=3 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=96627 renderedAt=96624 age=3 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=98634 renderedAt=98626 age=8 ready=1 state=4 renderPhase=1
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=100633 renderedAt=100616 age=17 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=102640 renderedAt=102633 age=7 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=104640 renderedAt=104635 age=5 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=106650 renderedAt=106646 age=4 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=108665 renderedAt=108654 age=11 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=110663 renderedAt=110631 age=32 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=112662 renderedAt=112657 age=5 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=114675 renderedAt=114667 age=8 ready=1 state=4 renderPhase=1
+ProsperoMenu deck input: calls=3542 device=0 seen=0x1c484 skipped=0 route=2 ready=1 open=0 scene=8 focus=1 requestedRoute=2
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=116675 renderedAt=116669 age=6 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=118691 renderedAt=118688 age=3 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=120694 renderedAt=120690 age=4 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=122701 renderedAt=122700 age=1 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=124700 renderedAt=124689 age=11 ready=1 state=4 renderPhase=4
+ProsperoMenu dashboard callbacks: titles=0 decorated=0 options=9 added=1 urls=1
+ProsperoMenu deck input: calls=4626 device=0 seen=0x1c584 skipped=0 route=0 ready=1 open=0 scene=8 focus=0 requestedRoute=2
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=126708 renderedAt=126706 age=2 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=128715 renderedAt=128708 age=7 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=130720 renderedAt=130705 age=15 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=132721 renderedAt=132708 age=13 ready=1 state=4 renderPhase=4
+ProsperoMenu deck input: calls=5100 device=0 seen=0x1c584 skipped=0 route=0 ready=1 open=0 scene=8 focus=0 requestedRoute=0
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=134721 renderedAt=134710 age=11 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=136720 renderedAt=136712 age=8 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=138726 renderedAt=138714 age=12 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=140742 renderedAt=140733 age=9 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9779693568 busy=0
+ProsperoMenu deck heartbeat: now=142750 renderedAt=142735 age=15 ready=1 state=4 renderPhase=4
