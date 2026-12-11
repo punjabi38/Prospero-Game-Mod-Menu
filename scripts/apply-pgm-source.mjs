@@ -147,4 +147,54 @@ replaceOnce(
   'write detailed native metadata failure'
 );
 
+
+replaceOnce(
+  'platform/native/game-source.c',
+  ' if(file<0&&!ps5&&errno==ENOENT){',
+  ' if(file<0&&errno==ENOENT){',
+  'allow timestamp-verified registered PS5 metadata fallback'
+);
+
+replaceOnce(
+  'platform/native/game-source.c',
+  '  file=openat(sys,name,O_RDONLY|O_NOFOLLOW|O_NONBLOCK);fallback=1;',
+  '  stage="open-registered-param";file=openat(sys,name,O_RDONLY|O_NOFOLLOW|O_NONBLOCK);fallback=1;',
+  'identify registered metadata fallback failures'
+);
+
+replaceOnce(
+  'src/game-lifecycle.mjs',
+  "    const registered = mounted?.scope === 'registered-running-title' && mounted.format === 'sfo' && /^CUSA\\d{5}$/.test(process.titleId) &&\n      mounted.generation === process.generation && mounted.titleId === process.titleId;",
+  "    const registered = mounted?.scope === 'registered-running-title' &&\n      ((mounted.format === 'sfo' && /^CUSA\\d{5}$/.test(process.titleId)) ||\n       (mounted.format === 'json' && /^(?:PPSA|MOUU)\\d{5}$/.test(process.titleId))) &&\n      mounted.generation === process.generation && mounted.titleId === process.titleId;",
+  'accept timestamp-verified registered PS5 metadata'
+);
+
+replaceOnce(
+  'platform/native/game-inject.c',
+  '  pid_t pid;int attached,imports;int(*identity)(void*);void *context;intptr_t control;\n  uint64_t pages[4];int protections[4];unsigned pageCount,count;PmDeckPatch patches[2];',
+  '  pid_t pid;int attached,imports;int(*identity)(void*);void *context;intptr_t control;\n  char attachReason[192];\n  uint64_t pages[4];int protections[4];unsigned pageCount,count;PmDeckPatch patches[2];',
+  'retain game attach failure details'
+);
+
+replaceOnce(
+  'platform/native/game-inject.c',
+  '#include <stdio.h>\n#include <unistd.h>',
+  '#include <stdio.h>\n#include <errno.h>\n#include <unistd.h>',
+  'include errno for attach diagnostics'
+);
+
+replaceOnce(
+  'platform/native/game-inject.c',
+  'static int attach(void *arg){\n  Target *t=arg;if(!t->attached&&pt_attach_owned(t->pid,&t->attached))return -1;\n  if(!t->identity(t->context)||!pm_process_current(t->pid))return -1;return 0;\n}',
+  'static int attach(void *arg){\n  Target *t=arg;\n  if(!t->attached&&pt_attach_owned(t->pid,&t->attached)){\n    int error=errno;snprintf(t->attachReason,sizeof t->attachReason,"ptrace attach/stop failed (errno %d)",error);\n    fprintf(stderr,"PGM game input attach failure: stage=ptrace-stop pid=%d errno=%d\\n",t->pid,error);fflush(stderr);\n    errno=error;return -1;\n  }\n  if(!t->identity(t->context)){\n    snprintf(t->attachReason,sizeof t->attachReason,"Game identity changed after process stop");\n    fprintf(stderr,"PGM game input attach failure: stage=identity pid=%d\\n",t->pid);fflush(stderr);return -1;\n  }\n  if(!pm_process_current(t->pid)){\n    snprintf(t->attachReason,sizeof t->attachReason,"Kernel process-list verification failed after process stop");\n    fprintf(stderr,"PGM game input attach failure: stage=process-current pid=%d\\n",t->pid);fflush(stderr);return -1;\n  }\n  return 0;\n}',
+  'separate ptrace stop and identity failures'
+);
+
+replaceOnce(
+  'platform/native/game-inject.c',
+  '  if(attach(&t)){result=-1;message="Target could not be held in a verified stopped state";goto done;}',
+  '  if(attach(&t)){result=-1;message=t.attachReason[0]?t.attachReason:"Target could not be held in a verified stopped state";goto done;}',
+  'report the exact game attach failure'
+);
+
 console.log(checkOnly ? 'PGM source transformations match the pinned upstream files.' : 'PGM source transformations applied.');
