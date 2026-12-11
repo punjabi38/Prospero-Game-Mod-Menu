@@ -1,0 +1,325 @@
+
+=== PGM payload entered: epoch=1796984700 pid=93 ===
+PGM runtime logging redirected to /data/pgm/log.txt
+ProsperoMenu diagnostic identity: source=2a59d4f3d600238bbc525afe03d917ab3ea8b2d2eebcb5b7e2e00e56e38a088b firmware=0x13600007
+ProsperoMenu: overlay host on 127.0.0.1:8791, 5 overlays
+ProsperoMenu startup: before bootanim
+ProsperoMenu bootanim: build=guard4-spawn-retry
+ProsperoMenu startup: bootanim off
+ProsperoMenu startup: before deck
+ProsperoMenu startup: after deck install
+Local notification result: 0x00000000
+ProsperoMenu startup: before configured services
+ProsperoMenu startup: configured services scheduled
+ProsperoMenu startup: before gameLifecycle
+ProsperoMenu startup: after gameLifecycle
+ProsperoMenu startup: before loadouts
+ProsperoMenu startup: after loadouts
+ProsperoMenu startup: before telemetry
+ProsperoMenu startup: after telemetry
+ProsperoMenu startup: before ps4Fps
+ProsperoMenu startup: after ps4Fps
+ProsperoMenu startup: before gameInput
+ProsperoMenu startup: after gameInput
+ProsperoMenu startup: before gameInputRelay
+ProsperoMenu startup: after gameInputRelay
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"unverified","inputPhase":null,"relay":{"now":187450,"target":false,"observation":null,"feedback":null,"rendered":false,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":null,"log":[]}}
+ProsperoMenu deck: node start requested
+ProsperoMenu deck: current state {"absent":true,"ready":false,"reason":null,"stage":null}
+ProsperoMenu deck: job enqueued dfef029e69cb
+ProsperoMenu deck bootstrap: state=0 phase=203 error=0 render=0 input=0
+ProsperoMenu kernel init: reads=36 readPhase=1 address=0xffff83eb9971cdac length=4 result=0
+ProsperoMenu kernel init: reads=17959 readPhase=1 address=0xffffffff9f097290 length=8 result=0
+ProsperoMenu kernel init: reads=35079 readPhase=1 address=0xffffffff9f075d98 length=8 result=0
+ProsperoMenu deck bootstrap: state=0 phase=101 error=0 render=0 input=0
+ProsperoMenu kernel init: reads=36836 readPhase=2 address=0xffffff800ea58128 length=32038 result=0
+ProsperoMenu deck bootstrap: state=0 phase=21 error=0 render=0 input=0
+ProsperoMenu deck bootstrap: state=1 phase=23 error=0 render=0 input=0
+ProsperoMenu deck bootstrap: state=4 phase=24 error=0 render=4 input=2
+ProsperoMenu kernel init: reads=36836 readPhase=8 address=0xffffff800ea58128 length=32038 result=0
+ProsperoMenu dashboard integration: hooks=10 available=1 preparationError=0
+ProsperoMenu launch stop: caller=100670 thread=100670 signal=5 rip=0x24616401d restored=1
+ProsperoMenu deck injection: check=bootstrap record identity ok=1 observed=1 state=4 phase=24 error=0 render=4 input=2
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=188493 renderedAt=188484 age=9 ready=1 state=4 renderPhase=4
+ProsperoMenu dashboard callbacks: titles=0 decorated=0 options=0 added=0 urls=0
+ProsperoMenu deck input: calls=10 device=0 seen=0x0 skipped=0 route=0 ready=1 open=0 scene=8 focus=0 requestedRoute=2
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=188497 renderedAt=188484 age=13 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=188607 renderedAt=188601 age=6 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=188609 renderedAt=188601 age=8 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=188612 renderedAt=188601 age=11 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=188613 renderedAt=188601 age=12 ready=1 state=4 renderPhase=4
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=188615 renderedAt=188601 age=14 ready=1 state=4 renderPhase=4
+Local notification result: 0x00000000
+PGM game lifecycle: {"phase":"idle","titleId":"-","pid":0,"message":"No running game detected.","error":null}
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"idle","inputPhase":null,"relay":{"now":189488,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":18,"renderedAgeMs":70},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[0,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=190678 renderedAt=190669 age=9 ready=1 state=4 renderPhase=4
+ProsperoMenu deck input: calls=141 device=0 seen=0x0 skipped=0 route=0 ready=1 open=0 scene=8 focus=0 requestedRoute=0
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"idle","inputPhase":null,"relay":{"now":191516,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":85,"renderedAgeMs":121},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[0,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=192684 renderedAt=192672 age=12 ready=1 state=4 renderPhase=4
+ProsperoMenu deck input: calls=253 device=0 seen=0x404 skipped=0 route=0 ready=1 open=0 scene=8 focus=0 requestedRoute=0
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"idle","inputPhase":null,"relay":{"now":193521,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":113,"renderedAgeMs":147},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[0,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=194689 renderedAt=194673 age=16 ready=1 state=4 renderPhase=4
+ProsperoMenu dashboard callbacks: titles=0 decorated=0 options=0 added=0 urls=1
+ProsperoMenu deck input: calls=369 device=0 seen=0x10484 skipped=0 route=2 ready=1 open=0 scene=8 focus=1 requestedRoute=0
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"idle","inputPhase":null,"relay":{"now":195521,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":31,"renderedAgeMs":81},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=196692 renderedAt=196675 age=17 ready=1 state=4 renderPhase=1
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"idle","inputPhase":null,"relay":{"now":197544,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":25,"renderedAgeMs":69},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+PGM game lifecycle: {"phase":"uncertain","titleId":"-","pid":0,"message":"Running application metadata could not be read","error":"GAME_METADATA"}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=198727 renderedAt=198715 age=12 ready=1 state=4 renderPhase=4
+ProsperoMenu deck input: calls=580 device=0 seen=0x10484 skipped=0 route=2 ready=1 open=0 scene=8 focus=1 requestedRoute=2
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":199555,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":89,"renderedAgeMs":130},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=200731 renderedAt=200728 age=3 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":201571,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":52,"renderedAgeMs":92},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=202736 renderedAt=202732 age=4 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":203584,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":83,"renderedAgeMs":126},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=204743 renderedAt=204743 age=0 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":205596,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":29,"renderedAgeMs":69},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=206746 renderedAt=206744 age=2 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":207609,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":60,"renderedAgeMs":97},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=208753 renderedAt=208746 age=7 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":209616,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":81,"renderedAgeMs":119},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=210763 renderedAt=210757 age=6 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":211631,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":31,"renderedAgeMs":73},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=212775 renderedAt=212767 age=8 ready=1 state=4 renderPhase=1
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":213640,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":60,"renderedAgeMs":110},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=214778 renderedAt=214772 age=6 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":215644,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":81,"renderedAgeMs":121},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=216780 renderedAt=216774 age=6 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":217649,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":21,"renderedAgeMs":66},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=218784 renderedAt=218776 age=8 ready=1 state=4 renderPhase=1
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":219667,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":51,"renderedAgeMs":90},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=220791 renderedAt=220789 age=2 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":221702,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":21,"renderedAgeMs":59},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=222791 renderedAt=222780 age=11 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":223715,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":62,"renderedAgeMs":101},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=224792 renderedAt=224791 age=1 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":225722,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":83,"renderedAgeMs":122},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=226801 renderedAt=226792 age=9 ready=1 state=4 renderPhase=1
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":227743,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":30,"renderedAgeMs":74},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=228814 renderedAt=228811 age=3 ready=1 state=4 renderPhase=4
+ProsperoMenu deck input: calls=3874 device=0 seen=0x1c484 skipped=0 route=2 ready=1 open=0 scene=8 focus=1 requestedRoute=2
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":229746,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":31,"renderedAgeMs":67},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=230823 renderedAt=230822 age=1 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":231763,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":50,"renderedAgeMs":90},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=232833 renderedAt=232832 age=1 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":233769,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":64,"renderedAgeMs":111},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[1,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=234835 renderedAt=234820 age=15 ready=1 state=4 renderPhase=4
+ProsperoMenu dashboard callbacks: titles=0 decorated=0 options=9 added=1 urls=1
+ProsperoMenu deck input: calls=4524 device=0 seen=0x1c584 skipped=0 route=0 ready=1 open=0 scene=8 focus=0 requestedRoute=2
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":235778,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":81,"renderedAgeMs":127},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[2,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=236837 renderedAt=236820 age=17 ready=1 state=4 renderPhase=2
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":237794,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":141,"renderedAgeMs":189},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[2,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=238841 renderedAt=238839 age=2 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":239802,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":20,"renderedAgeMs":67},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[2,0,0,0],"log":[]}}
+PGM game metadata failure: pid=96 title=PPSA12544 stage=open-param errno=2 reason=Running application metadata could not be read sandbox=
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=240849 renderedAt=240837 age=12 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"uncertain","inputPhase":null,"relay":{"now":241808,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":51,"renderedAgeMs":87},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[2,0,0,0],"log":[]}}
+PGM game lifecycle: {"phase":"idle","titleId":"-","pid":0,"message":"No running game detected.","error":null}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=242861 renderedAt=242854 age=7 ready=1 state=4 renderPhase=4
+ProsperoMenu dashboard callbacks: titles=0 decorated=0 options=9 added=1 urls=2
+ProsperoMenu deck input: calls=4995 device=0 seen=0x1c584 skipped=0 route=2 ready=1 open=0 scene=8 focus=1 requestedRoute=0
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"idle","inputPhase":null,"relay":{"now":243824,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":60,"renderedAgeMs":103},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+PGM game lifecycle: {"phase":"discovering","titleId":"CUSA03041","pid":120,"message":"Confirming the running game instance.","error":null}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=244871 renderedAt=244856 age=15 ready=1 state=4 renderPhase=4
+PGM game lifecycle: {"phase":"ready","titleId":"CUSA03041","pid":120,"message":"Running title, version and process instance verified.","error":null}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=245014 renderedAt=245007 age=7 ready=1 state=4 renderPhase=4
+ProsperoMenu deck input: calls=5124 device=0 seen=0x1c584 skipped=0 route=2 ready=1 open=0 scene=8 focus=1 requestedRoute=2
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=245019 renderedAt=245007 age=12 ready=1 state=4 renderPhase=4
+ProsperoMenu operation: {"kind":"game.input.prepare","status":"queued","operation":"b1467188c367","title":"CUSA03041","version":"01.32","pid":120}
+ProsperoMenu operation: {"kind":"game.input.prepare","status":"interrupted","operation":"b1467188c367","title":"CUSA03041","version":"01.32","pid":120,"code":"INPUT_UNCERTAIN","message":"Target could not be held in a verified stopped state"}
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":245837,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":34,"renderedAgeMs":80},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=246894 renderedAt=246892 age=2 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":247861,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":114,"renderedAgeMs":202},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=248901 renderedAt=248893 age=8 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":249899,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":19,"renderedAgeMs":71},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=250907 renderedAt=250895 age=12 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":251927,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":32,"renderedAgeMs":81},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=252923 renderedAt=252914 age=9 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":253948,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":22,"renderedAgeMs":67},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=254934 renderedAt=254933 age=1 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":255949,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":81,"renderedAgeMs":149},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=256941 renderedAt=256935 age=6 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":257978,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":31,"renderedAgeMs":76},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=258945 renderedAt=258937 age=8 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":259998,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":60,"renderedAgeMs":127},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=260953 renderedAt=260939 age=14 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":262001,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":82,"renderedAgeMs":128},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=262959 renderedAt=262941 age=18 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":264016,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":31,"renderedAgeMs":75},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=264966 renderedAt=264943 age=23 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":266033,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":61,"renderedAgeMs":123},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=266979 renderedAt=266978 age=1 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":268063,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":20,"renderedAgeMs":84},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=268984 renderedAt=268980 age=4 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":270077,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":51,"renderedAgeMs":96},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=270985 renderedAt=270982 age=3 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":272116,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":20,"renderedAgeMs":66},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=272989 renderedAt=272984 age=5 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":274126,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":22,"renderedAgeMs":74},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=274997 renderedAt=274986 age=11 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":276133,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":31,"renderedAgeMs":79},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=277002 renderedAt=276988 age=14 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":278151,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":63,"renderedAgeMs":128},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=279020 renderedAt=278990 age=30 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":280176,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":19,"renderedAgeMs":85},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=281022 renderedAt=280992 age=30 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":282204,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":62,"renderedAgeMs":111},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=283026 renderedAt=282994 age=32 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":284211,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":61,"renderedAgeMs":116},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=285033 renderedAt=285030 age=3 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":286222,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":61,"renderedAgeMs":124},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=287042 renderedAt=287032 age=10 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":288224,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":61,"renderedAgeMs":125},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=289049 renderedAt=289033 age=16 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":290244,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":62,"renderedAgeMs":109},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=291049 renderedAt=291036 age=13 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":292254,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":61,"renderedAgeMs":117},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=293060 renderedAt=293037 age=23 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":294256,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":51,"renderedAgeMs":117},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=295061 renderedAt=295040 age=21 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":296265,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":60,"renderedAgeMs":123},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=297070 renderedAt=297042 age=28 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":298294,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":83,"renderedAgeMs":152},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=299076 renderedAt=299044 age=32 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":300330,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":18,"renderedAgeMs":84},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=301082 renderedAt=301079 age=3 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":302339,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":22,"renderedAgeMs":59},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=303090 renderedAt=303081 age=9 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":304350,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":33,"renderedAgeMs":102},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=305094 renderedAt=305084 age=10 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":306370,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":53,"renderedAgeMs":119},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=307096 renderedAt=307085 age=11 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":308400,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":84,"renderedAgeMs":147},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=309109 renderedAt=309087 age=22 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":310423,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":84,"renderedAgeMs":135},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=311109 renderedAt=311089 age=20 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":312456,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":20,"renderedAgeMs":66},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=313125 renderedAt=313124 age=1 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":314460,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":20,"renderedAgeMs":68},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=315128 renderedAt=315126 age=2 ready=1 state=4 renderPhase=4
+ProsperoMenu deck input: calls=7503 device=0 seen=0x3c5c4 skipped=0 route=2 ready=1 open=0 scene=8 focus=1 requestedRoute=2
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":316475,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":31,"renderedAgeMs":81},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=317135 renderedAt=317128 age=7 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":318476,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":31,"renderedAgeMs":80},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=319144 renderedAt=319130 age=14 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":320499,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":53,"renderedAgeMs":101},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[3,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=321148 renderedAt=321132 age=16 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":322518,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":111,"renderedAgeMs":160},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[4,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=323150 renderedAt=323139 age=11 ready=1 state=4 renderPhase=4
+ProsperoMenu dashboard callbacks: titles=0 decorated=0 options=19 added=2 urls=2
+ProsperoMenu deck input: calls=7772 device=0 seen=0x3c5c4 skipped=0 route=0 ready=1 open=0 scene=8 focus=0 requestedRoute=2
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":324533,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":142,"renderedAgeMs":180},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[4,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=325152 renderedAt=325140 age=12 ready=1 state=4 renderPhase=4
+ProsperoMenu operation: {"kind":"game.input.prepare","status":"completed","operation":"b1467188c367","title":"CUSA03041","version":"01.32","pid":120,"phase":"game-ended"}
+PGM game input: {"titleId":"CUSA03041","pid":120,"gamePhase":"ready","inputPhase":"uncertain","relay":{"now":326539,"target":false,"observation":"uncertain","feedback":{"ready":true,"open":false,"owner":-1,"ageMs":115,"renderedAgeMs":167},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[4,0,0,0],"log":[]}}
+PGM game lifecycle: {"phase":"idle","titleId":"-","pid":0,"message":"No running game detected.","error":null}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=327153 renderedAt=327139 age=14 ready=1 state=4 renderPhase=4
+ProsperoMenu deck input: calls=8009 device=0 seen=0x3c5c4 skipped=0 route=0 ready=1 open=0 scene=8 focus=0 requestedRoute=0
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"idle","inputPhase":null,"relay":{"now":328551,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":142,"renderedAgeMs":177},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[4,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=329153 renderedAt=329141 age=12 ready=1 state=4 renderPhase=4
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"idle","inputPhase":null,"relay":{"now":330556,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":19,"renderedAgeMs":64},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[4,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=331160 renderedAt=331143 age=17 ready=1 state=4 renderPhase=1
+PGM game input: {"titleId":null,"pid":null,"gamePhase":"idle","inputPhase":null,"relay":{"now":332581,"target":false,"observation":null,"feedback":{"ready":true,"open":false,"owner":-1,"ageMs":82,"renderedAgeMs":119},"rendered":true,"pending":false,"batch":false,"delivered":false,"dropped":0,"owners":0,"deadlineInMs":null,"epoch":1,"serial":0,"active":0,"capture":null,"routeResets":[4,0,0,0],"log":[]}}
+ProsperoMenu deck poll: stage=3 control=9765783552 busy=0
+ProsperoMenu deck heartbeat: now=333178 renderedAt=333162 age=16 ready=1 state=4 renderPhase=1
